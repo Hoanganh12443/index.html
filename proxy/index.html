@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Proxy</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+color:white;
+overflow-x:hidden;
+}
+
+/* background */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url("anh nen.jpg") center/cover no-repeat;
+z-index:-2;
+animation:zoom 25s infinite alternate ease-in-out;
+}
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+@keyframes zoom{
+0%{transform:scale(1)}
+100%{transform:scale(1.15)}
+}
+
+header{
+text-align:center;
+padding:20px;
+font-size:26px;
+font-weight:bold;
+background:rgba(0,0,0,0.4);
+backdrop-filter: blur(10px);
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(0,0,0,0.55);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px #00f7ff;
+}
+
+.title{
+font-size:22px;
+color:#00f7ff;
+margin-bottom:10px;
+}
+
+.desc{
+opacity:.9;
+line-height:1.6;
+}
+
+.price{
+font-size:24px;
+color:#00ff9d;
+margin:15px 0;
+}
+
+.btn{
+display:block;
+text-align:center;
+padding:12px;
+border-radius:10px;
+background:linear-gradient(45deg,#00f7ff,#0066ff);
+cursor:pointer;
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.popup-box{
+background:rgba(0,0,0,0.8);
+padding:30px;
+border-radius:15px;
+text-align:center;
+width:300px;
+backdrop-filter:blur(15px);
+border:1px solid #00f7ff;
+animation:popup .3s ease;
+}
+
+@keyframes popup{
+from{
+transform:scale(.7);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.popup-title{
+font-size:22px;
+margin-bottom:10px;
+color:#00f7ff;
+}
+
+.popup-text{
+margin:15px 0;
+font-size:15px;
+opacity:.9;
+}
+
+.popup-btn{
+margin-top:10px;
+padding:10px;
+border-radius:10px;
+background:linear-gradient(45deg,#00f7ff,#0066ff);
+cursor:pointer;
+}
+
+.close{
+margin-top:10px;
+opacity:.7;
+cursor:pointer;
+}
+
+footer{
+text-align:center;
+padding:30px;
+opacity:.8;
+}
+
+</style>
+</head>
+<body>
+
+<header>SHOP HACK PROXY</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card">
+<div class="title">Proxy Lite</div>
+<div class="desc">
+✔ Fix lag<br>
+✔ Nhạy tâm<br>
+✔ Anti ban
+</div>
+<div class="price">30.000đ</div>
+<div class="btn" onclick="buy()">Mua ngay</div>
+</div>
+
+<div class="card">
+<div class="title">Proxy VIP</div>
+<div class="desc">
+✔ Aimlock nhẹ<br>
+✔ Headshot cao<br>
+✔ Fix rung tâm
+</div>
+<div class="price">50.000đ</div>
+<div class="btn" onclick="buy()">Mua ngay</div>
+</div>
+
+<div class="card">
+<div class="title">Proxy Premium</div>
+<div class="desc">
+✔ Full tính năng<br>
+✔ Auto head<br>
+✔ VIP Support
+</div>
+<div class="price">80.000đ</div>
+<div class="btn" onclick="buy()">Mua ngay</div>
+</div>
+
+</div>
+</div>
+
+<!-- popup -->
+<div class="popup" id="popup">
+<div class="popup-box">
+
+<div class="popup-title">
+Đặt Hàng
+</div>
+
+<div class="popup-text">
+Hãy liên hệ Zalo<br>
+<b>0328481909</b><br>
+để đặt hàng
+</div>
+
+<div class="popup-btn" onclick="zalo()">
+Liên hệ Zalo
+</div>
+
+<div class="close" onclick="closePopup()">
+Đóng
+</div>
+
+</div>
+</div>
+
+<footer>Zalo: 0328481909</footer>
+
+<script>
+function buy(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function zalo(){
+window.location.href="https://zalo.me/0328481909";
+}
+</script>
+
+</body>
+</html>
